@@ -42,9 +42,13 @@ function IcsFileProcessor() {
     };
 
     const newLocation = (temp) => {
-        let room = temp.match(/Sala: (.+?)\\/)[1];
-        let building = temp.match(/\[(.+?)\]/)[1];
-        return 'LOCATION:' + room + ' / ' + building;
+        let roomMatch = temp.match(/Sala:\s*([^\n\\]+)/);
+        let buildingMatch = temp.match(/\[\s*([^\]]+?)\s*\]/);
+        
+        let room = roomMatch[1].trim();
+        let building = buildingMatch[1].trim();
+    
+        return 'LOCATION: ' + room + ' / ' + building;
     };
 
     const downloadNewFile = () => {
